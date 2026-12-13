@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_top">
+<title>Nhận quyền tải bộ cài bằng Gmail</title>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--line:#cbd5e1;--bg:#f4f6f9;--navy:#0f4c81;--navy2:#0a365c;--ok:#0e7c47}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 18px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+  .card{width:100%;max-width:460px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 50px -24px rgba(15,23,42,.24);overflow:hidden}
+  .bar{height:6px;background:var(--navy)}
+  .in{padding:28px 26px 26px}
+  .tag{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--navy)}
+  h1{margin:0 0 10px;font-size:23px;line-height:1.3}
+  p{margin:0 0 16px;font-size:15px;color:#334155}
+  label{display:block;margin:0 0 6px;font-size:14px;font-weight:650}
+  input{width:100%;padding:12px 14px;margin:0 0 16px;border:1px solid var(--line);border-radius:11px;font-size:16px;font-family:inherit;background:#fafafa}
+  input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,76,129,.12);background:#fff}
+  button{width:100%;padding:14px;border:0;border-radius:11px;background:var(--navy);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+  button:hover{background:var(--navy2)}
+  button:disabled{opacity:.6;cursor:default}
+  .err{min-height:20px;margin:10px 0 0;color:#b91c1c;font-size:14px}
+  .hint{margin:-10px 0 16px;font-size:13px;color:var(--muted)}
+  .ok{display:none}
+  .ok h1{color:var(--ok)}
+  .btn{display:inline-block;margin-top:4px;padding:13px 22px;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700}
+  .foot{margin:18px 0 0;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="bar"></div>
+  <div class="in">
+    <section id="formBox">
+      <p class="tag">HYDRAULIC CALCULATION • TCVN 7336:2021</p>
+      <h1>Nhận quyền tải bộ cài bằng Gmail</h1>
+      <p>Bộ cài và tài liệu lưu trên Google Drive nên cần tài khoản Google để tải. Nhập mã thanh toán và Gmail của bạn, hệ thống sẽ cấp quyền ngay.</p>
+      <form id="f" novalidate>
+        <label for="code">Mã thanh toán</label>
+        <input id="code" placeholder="VD: SPK7F3Q9A" maxlength="12" autocomplete="off" required>
+        <label for="gmail">Gmail của bạn</label>
+        <input id="gmail" type="email" placeholder="ten@gmail.com" maxlength="80" autocomplete="email" required>
+        <p class="hint">Mỗi mã thanh toán chỉ được cấp quyền tải cho 1 Gmail.</p>
+        <button id="btn" type="submit">Nhận quyền tải</button>
+        <div class="err" id="err" role="alert" aria-live="polite"></div>
+      </form>
+    </section>
+    <section class="ok" id="okBox">
+      <p class="tag">ĐÃ CẤP QUYỀN</p>
+      <h1>Xong! Bạn đã có quyền tải</h1>
+      <p>Đăng nhập Google bằng <strong id="okMail"></strong>, sau đó mở thư mục bộ cài và tài liệu:</p>
+      <a class="btn" id="okLink" href="#" target="_blank" rel="noopener">Mở thư mục bộ cài</a>
+    </section>
+    <p class="foot">Cần hỗ trợ? Liên hệ <a href="https://zalo.me/0902933469" target="_blank" rel="noopener">Zalo 0902933469</a>.</p>
+  </div>
+</main>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEA3DoUukBf8nF7oLJMoAY4MHcfg3AHDgTCrfE1RA3MovhXsDi63OtH-uH986NZ8KA/exec";
+const HOSTED = typeof google !== "undefined" && google.script && google.script.run;
+const $ = id => document.getElementById(id);
+
+if (HOSTED && google.script.url) {
+  google.script.url.getLocation(loc => {
+    const c = loc && loc.parameter && loc.parameter.code;
+    if (c) $("code").value = String(c).toUpperCase().slice(0, 12);
+  });
+} else {
+  const qp = new URLSearchParams(location.search).get("code");
+  if (qp) $("code").value = String(qp).toUpperCase().slice(0, 12);
+}
+
+$("f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const code = $("code").value.trim().toUpperCase();
+  const gmail = $("gmail").value.trim().toLowerCase();
+  if (!/^SPK[A-Z0-9]{6}$/.test(code)) return $("err").textContent = "Mã thanh toán gồm SPK + 6 ký tự (xem trong email).";
+  if (!/@(gmail|googlemail)\.com$/.test(gmail)) return $("err").textContent = "Vui lòng nhập địa chỉ Gmail (đuôi @gmail.com).";
+  $("err").textContent = "";
+  const btn = $("btn"); btn.disabled = true; btn.textContent = "Đang cấp quyền…";
+  try {
+    let res;
+    if (HOSTED) {
+      res = await new Promise((resolve, reject) => {
+        google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).grantGmail(code, gmail);
+      });
+    } else if (SCRIPT_URL) {
+      const r = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "grantGmail", code, gmail })
+      });
+      res = await r.json();
+    } else {
+      await new Promise(r => setTimeout(r, 300));
+      res = { ok: true, gmail, link: "#" };
+    }
+    if (!res || !res.ok) return $("err").textContent = (res && res.error) || "Có lỗi, vui lòng thử lại.";
+    $("okMail").textContent = res.gmail; $("okLink").href = res.link;
+    $("formBox").style.display = "none"; $("okBox").style.display = "block";
+  } catch (e) {
+    $("err").textContent = "Lỗi kết nối: " + (e && e.message ? e.message : e) + ". Vui lòng thử lại.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Nhận quyền tải";
+  }
+});
+</script>
+</body>
+</html>

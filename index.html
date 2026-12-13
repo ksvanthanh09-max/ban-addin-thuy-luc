@@ -352,7 +352,9 @@ function showDone(link, keyUrl) {
   $("form").style.display = "none"; $("pay").style.display = "none"; $("done").style.display = "block";
   $("dEmail").textContent = current.email;
   if (link) $("dLink").href = link; else $("dLink").style.display = "none";
-  const resolvedKeyUrl = keyUrl || (CONFIG.SCRIPT_URL ? CONFIG.SCRIPT_URL + "?page=key&code=" + encodeURIComponent(current.code) : "");
+  const resolvedKeyUrl = !HOSTED
+    ? ("key.html?code=" + encodeURIComponent(current.code))
+    : (keyUrl || (CONFIG.SCRIPT_URL ? CONFIG.SCRIPT_URL + "?page=key&code=" + encodeURIComponent(current.code) : ""));
   if (resolvedKeyUrl) $("dKeyLink").href = resolvedKeyUrl; else $("dKeyLink").style.display = "none";
   try { localStorage.removeItem("hyd_addin_order"); } catch (e) {}
 }

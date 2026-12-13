@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_top">
+<title>Lấy Key kích hoạt – Hydraulic Calculation</title>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--line:#cbd5e1;--bg:#f4f6f9;--navy:#0f4c81;--navy2:#0a365c;--ok:#0e7c47}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 18px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+  .card{width:100%;max-width:540px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 50px -24px rgba(15,23,42,.24);overflow:hidden}
+  .bar{height:6px;background:var(--navy)}
+  .in{padding:30px 28px 28px}
+  .tag{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:1px;color:var(--navy)}
+  h1{margin:0 0 10px;font-size:24px;line-height:1.28}
+  p{margin:0 0 16px;font-size:15px;color:#334155}
+  .guide{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:13.5px;color:#334155}
+  .guide strong{color:var(--ink)}
+  .guide ol{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+  label{display:block;margin:0 0 6px;font-size:14px;font-weight:650}
+  input,textarea{width:100%;padding:12px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:11px;font-size:15.5px;font-family:inherit;background:#fafafa;color:var(--ink)}
+  input.mono,textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;letter-spacing:.03em}
+  input:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,76,129,.12);background:#fff}
+  .hint{margin:-8px 0 16px;font-size:12.5px;color:var(--muted)}
+  button{width:100%;padding:14px;border:0;border-radius:11px;background:var(--navy);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s}
+  button:hover{background:var(--navy2)}
+  button:disabled{opacity:.6;cursor:wait}
+  .err{min-height:20px;margin:12px 0 0;color:#b91c1c;font-size:14px;line-height:1.5}
+  .ok{display:none}
+  .ok h1{color:var(--ok)}
+  .key-box{width:100%;min-height:112px;resize:none;background:#0f172a;color:#f8fafc;border-color:#0f172a;margin-bottom:12px;word-break:break-all}
+  .btn-copy{background:#0e7c47;margin-bottom:12px}
+  .btn-copy:hover{background:#096137}
+  .note-ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.55}
+  .foot{margin:20px 0 0;font-size:13px;color:var(--muted)}
+  .foot a{color:var(--navy);font-weight:600}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="bar"></div>
+  <div class="in">
+    <section id="formBox">
+      <p class="tag">HYDRAULIC CALCULATION • TCVN 7336:2021</p>
+      <h1>Lấy Key kích hoạt theo Mã máy</h1>
+      <p>Mỗi mã đơn đã thanh toán được cấp bản quyền trọn đời cho <strong>1 máy tính</strong>. Hãy nhập thông tin bên dưới để hệ thống ký và trả Key ngay lập tức.</p>
+
+      <div class="guide">
+        <strong>Cách lấy Mã máy (24 ký tự Hex):</strong>
+        <ol>
+          <li>Cài đặt <strong>Sprinkler-Setup.exe</strong> và mở AutoCAD (2021–2027).</li>
+          <li>Gõ lệnh <strong>SPRINKLER</strong> → bấm nút <strong>Bản quyền / Key</strong>.</li>
+          <li>Bấm <strong>Sao chép Mã máy</strong> rồi dán vào ô thứ 3 bên dưới.</li>
+        </ol>
+      </div>
+
+      <form id="f" novalidate>
+        <label for="code">Mã thanh toán</label>
+        <input id="code" class="mono" placeholder="VD: SPK7F3Q9A" maxlength="12" autocomplete="off" required>
+
+        <label for="email">Email đã dùng khi đăng ký đơn</label>
+        <input id="email" type="email" placeholder="ban@gmail.com" maxlength="120" autocomplete="email" required>
+
+        <label for="device">Mã máy AutoCAD (24 ký tự 0–9, A–F)</label>
+        <input id="device" class="mono" placeholder="VD: A1B2C3D4E5F6001122334455" maxlength="36" autocomplete="off" required>
+        <p class="hint">Sau khi cấp, mã đơn sẽ khóa cứng với Mã máy này. Hệ thống tự gửi thêm 1 bản sao lưu Key vào email.</p>
+
+        <button id="btn" type="submit">Cấp Key kích hoạt ngay</button>
+        <div class="err" id="err" role="alert" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="ok" id="okBox">
+      <p class="tag">CẤP KEY THÀNH CÔNG</p>
+      <h1>Key kích hoạt đã sẵn sàng</h1>
+      <p>Đơn <strong id="okCode"></strong> đã gắn bản quyền cho Mã máy <code id="okDev" style="background:#f1f5f9;padding:2px 6px;border-radius:5px;"></code>:</p>
+      <textarea id="outKey" class="mono key-box" readonly aria-label="Key bản quyền"></textarea>
+      <button id="copyKeyBtn" class="btn-copy" type="button">Sao chép toàn bộ Key</button>
+      <div class="note-ok">
+        Quay lại AutoCAD → mở cửa sổ Bản quyền → dán chuỗi Key trên vào ô <strong>Key bản quyền</strong> và bấm <strong>Kích hoạt</strong>. Bản sao Key cũng đã được gửi vào email của bạn.
+      </div>
+    </section>
+
+    <p class="foot">Cần hỗ trợ cài đặt hoặc đổi máy? Liên hệ <a href="https://zalo.me/0902933469" target="_blank" rel="noopener">Zalo 0902933469</a> (Ks. Nguyễn Văn Thành).</p>
+  </div>
+</main>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEA3DoUukBf8nF7oLJMoAY4MHcfg3AHDgTCrfE1RA3MovhXsDi63OtH-uH986NZ8KA/exec";
+const HOSTED = typeof google !== "undefined" && google.script && google.script.run;
+const $ = id => document.getElementById(id);
+
+if (HOSTED && google.script.url) {
+  google.script.url.getLocation(loc => {
+    const c = loc && loc.parameter && loc.parameter.code;
+    if (c) $("code").value = String(c).toUpperCase().slice(0, 12);
+  });
+} else {
+  const qp = new URLSearchParams(location.search).get("code");
+  if (qp) $("code").value = String(qp).toUpperCase().slice(0, 12);
+}
+
+$("f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const code = $("code").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const email = $("email").value.trim().toLowerCase();
+  const dev = $("device").value.trim().toUpperCase().replace(/[\s-]+/g, "");
+
+  if (!/^SPK[A-Z0-9]{6}$/.test(code)) return $("err").textContent = "Mã thanh toán gồm SPK + 6 ký tự (VD: SPK7F3Q9A).";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return $("err").textContent = "Email chưa đúng định dạng.";
+  if (!/^[A-F0-9]{24}$/.test(dev)) return $("err").textContent = "Mã máy AutoCAD phải gồm đúng 24 ký tự Hex (0–9, A–F).";
+
+  $("err").textContent = "";
+  const btn = $("btn"); btn.disabled = true; btn.textContent = "Đang xác minh và ký Key…";
+  try {
+    let res;
+    if (HOSTED) {
+      res = await new Promise((resolve, reject) => {
+        google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).claimLicenseKey(code, email, dev);
+      });
+    } else if (SCRIPT_URL) {
+      const r = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "claimKey", code, email, deviceCode: dev })
+      });
+      res = await r.json();
+    } else {
+      await new Promise(r => setTimeout(r, 350));
+      res = { ok: true, code, deviceCode: dev, key: "DEMO-RSA-SHA256-KEY-2048BIT-PREVIEW-ONLY" };
+    }
+
+    if (!res || !res.ok) {
+      $("err").textContent = (res && res.error) || "Không cấp được Key, vui lòng kiểm tra lại thông tin.";
+      return;
+    }
+    $("okCode").textContent = res.code;
+    $("okDev").textContent = res.deviceCode;
+    $("outKey").value = res.key;
+    $("formBox").style.display = "none";
+    $("okBox").style.display = "block";
+  } catch (e) {
+    $("err").textContent = "Lỗi kết nối: " + (e && e.message ? e.message : e) + ". Vui lòng thử lại.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Cấp Key kích hoạt ngay";
+  }
+});
+
+$("copyKeyBtn").addEventListener("click", () => {
+  const k = $("outKey").value;
+  navigator.clipboard?.writeText(k).then(() => {
+    $("copyKeyBtn").textContent = "Đã sao chép Key!";
+    setTimeout(() => { $("copyKeyBtn").textContent = "Sao chép toàn bộ Key"; }, 1800);
+  });
+});
+</script>
+</body>
+</html>
