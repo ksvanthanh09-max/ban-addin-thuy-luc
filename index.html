@@ -140,7 +140,7 @@
       <label for="phone">Số điện thoại / Zalo <span class="required" aria-hidden="true">*</span></label>
       <input id="phone" type="tel" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="20" required>
       <div class="err" id="err" role="alert" aria-live="polite"></div>
-      <button class="btn" id="submitBtn" type="submit">Mua ngay</button>
+      <button class="btn" id="submitBtn" type="submit">Hãy mang em về đi</button>
       <p class="note" id="paymentNote">Thanh toán bằng chuyển khoản QR. Sau khi tiền vào, hệ thống tự động gửi link tải và link lấy Key qua email.</p>
       <p class="note privacy">Mỗi đơn hàng được cấp Key bản quyền vĩnh viễn theo phần cứng cho 1 máy tính.</p>
     </form>
@@ -222,7 +222,7 @@ function callHosted(method, payload) {
 $("priceText").textContent = fmt(CONFIG.PRICE);
 if (CONFIG.LINKEDIN_URL && $("linkedinLink")) $("linkedinLink").href = CONFIG.LINKEDIN_URL;
 if (DEMO) $("demoBox").style.display = "block";
-const submitLabel = CONFIG.PAYMENTS_ENABLED || DEMO ? "Mua ngay" : "Đăng ký nhận tư vấn";
+const submitLabel = CONFIG.PAYMENTS_ENABLED || DEMO ? "Hãy mang em về đi" : "Đăng ký nhận tư vấn";
 const emailHintDefault = $("emailHint").textContent;
 $("email").addEventListener("input", () => {
   const v = $("email").value.trim().toLowerCase();
