@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Add-in AutoCAD tính thủy lực hệ thống Sprinkler và họng nước chữa cháy theo TCVN 7336:2021 và QCVN 10:2025/BCA. Nhận bộ cài và tự cấp Key kích hoạt ngay sau khi thanh toán.">
+<meta property="og:title" content="Add-in Tính Thủy Lực AutoCAD – TCVN 7336:2021">
+<meta property="og:description" content="Tính toán thủy lực Sprinkler & họng nước ngay trong AutoCAD 2021–2027. Tự động nhận bộ cài và cấp Key bản quyền theo máy 24/7.">
+<meta property="og:type" content="website">
+<title>Add-in Tính Thủy Lực AutoCAD – TCVN 7336:2021</title>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--line:#cbd5e1;--bg:#f4f6f9;--navy:#0f4c81;--navy2:#0a365c;--ok:#0e7c47}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 24px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+  a{color:inherit}
+  .product{width:100%;max-width:1200px;display:grid;grid-template-columns:49% 51%;overflow:hidden;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 28px 60px -24px rgba(15,23,42,.22)}
+  .intro{display:flex;flex-direction:column;padding:48px 46px 40px;color:#fff;background:linear-gradient(155deg,#0f172a 0%,#0f3b64 56%,#0f4c81 100%)}
+  .copyright{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin:0 0 22px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:600;color:#e2e8f0}
+  .copyright svg{width:16px;height:16px;fill:none;stroke:#7dd3fc;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  h1{margin:0 0 16px;font-size:clamp(30px,3.2vw,42px);line-height:1.14;letter-spacing:-0.9px;font-weight:800}
+  .lead{margin:0;color:#dbeafe;font-size:16.5px;font-weight:500;line-height:1.6}
+  .benefits{list-style:none;margin:28px 0 26px;padding:0;display:grid;gap:16px}
+  .benefits li{display:flex;align-items:flex-start;gap:14px;font-size:15.5px;font-weight:500;line-height:1.5;color:#f1f5f9}
+  .icon{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:9px;background:rgba(56,189,248,.16);border:1px solid rgba(125,211,252,.28);color:#7dd3fc}
+  .icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .fee{display:flex;align-items:baseline;gap:14px;margin:0 0 24px;color:#cbd5e1;font-size:15px}
+  .fee strong{font-size:30px;letter-spacing:-.6px;color:#fff}
+  .fee-note{display:block;font-size:13px;color:#93c5fd;margin-top:2px}
+  .author{margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#cbd5e1;font-size:14.5px;line-height:1.5}
+  .author strong{display:block;font-size:17.5px;color:#fff}
+  .author-role{color:#e2e8f0;font-weight:500}
+  .author-org{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:13.5px;color:#cbd5e1}
+  .author-org li{display:flex;align-items:baseline;gap:7px}
+  .author-org li::before{content:"•";color:#7dd3fc;font-weight:700}
+  .author-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+  .author-li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:9px;background:rgba(56,189,248,.14);border:1px solid rgba(125,211,252,.32);color:#e0f2fe;font-size:13.5px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+  .author-li:hover{background:rgba(56,189,248,.24);border-color:rgba(125,211,252,.55)}
+  .author-li svg{width:14px;height:14px;fill:currentColor;flex:none}
+  .author-tel{text-decoration:none;font-size:14px;color:#93c5fd}
+  .author-tel:hover{text-decoration:underline}
+  .panel{min-width:0;padding:48px 46px 40px;background:#fff}
+  h2{font-size:27px;line-height:1.25;margin:0 0 7px;letter-spacing:-.5px;color:var(--ink)}
+  .sub{margin:0 0 24px;color:var(--muted);font-size:16px;line-height:1.5}
+  label{display:block;font-size:14.5px;font-weight:650;margin:16px 0 6px;color:var(--ink)}
+  .required{color:#b91c1c}
+  input{width:100%;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;color:var(--ink);font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+  input::placeholder{color:#94a3b8;opacity:1}
+  input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,76,129,.12);background:#fff}
+  .hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  .btn{display:inline-block;border:0;cursor:pointer;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:17px;padding:14px 22px;border-radius:12px;text-decoration:none;text-align:center;box-shadow:0 10px 18px -8px rgba(15,76,129,.45);transition:background .15s,transform .15s}
+  .btn:hover{background:var(--navy2);transform:translateY(-1px)}
+  .btn-dark{background:#0f172a;box-shadow:none}
+  .btn-dark:hover{background:#1e293b}
+  .btn:focus-visible,.copy:focus-visible,a:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}
+  .btn:disabled{opacity:.6;cursor:wait;transform:none}
+  #submitBtn{width:100%;margin-top:8px}
+  .err{color:#b91c1c;font-size:14px;min-height:20px;margin-top:8px}
+  .note{margin:15px 0 0;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
+  .privacy{margin-top:10px;font-size:12px}
+  .pay{display:none}
+  .qr{width:100%;max-width:265px;display:block;margin:0 auto 12px;border-radius:12px;border:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
+  .row>span{color:var(--muted);flex-shrink:0}
+  .row b{text-align:right;overflow-wrap:anywhere}
+  .copy{border:1px solid var(--line);background:#f8fafc;border-radius:7px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer;margin-left:6px;color:var(--ink)}
+  .code{font-family:ui-monospace,Consolas,monospace;font-size:17px;color:var(--navy);letter-spacing:.04em}
+  .wait{display:flex;align-items:center;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;margin-top:16px;font-size:14px;color:#1e3a8a}
+  .spin{width:18px;height:18px;border:3px solid #bfdbfe;border-top-color:var(--navy);border-radius:50%;animation:s 1s linear infinite;flex:none}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .done{display:none;text-align:center;padding-top:24px}
+  .done .tick{width:62px;height:62px;border-radius:50%;background:#dcfce7;color:var(--ok);font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-weight:800}
+  .done-actions{display:grid;gap:12px;margin-top:18px}
+  .done-note{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px;color:#475569;text-align:left;line-height:1.55}
+  .demo{border:1px dashed #cbd5e1;background:#f8fafc;color:#475569;border-radius:10px;padding:9px 12px;font-size:12px;margin-top:20px;line-height:1.5}
+  @media(max-width:1000px){body{padding:28px 20px}.intro,.panel{padding:36px 28px}h1{font-size:35px}}
+  @media(max-width:740px){body{padding:16px 14px;display:block}.product{grid-template-columns:1fr;border-radius:20px;max-width:560px;margin:auto}.intro,.panel{padding:28px 24px}h1{font-size:32px}.done{padding:14px 0}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="product" aria-labelledby="productTitle">
+  <section class="intro">
+    <p class="copyright">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>Bản quyền theo máy · Ks. Nguyễn Văn Thành</span>
+    </p>
+    <h1 id="productTitle">Add-in Hydraulic Calculation<br>trên AutoCAD 2021–2027</h1>
+    <p class="lead">Tính toán thủy lực hệ thống Sprinkler và họng nước chữa cháy trong nhà chuẩn TCVN 7336:2021 &amp; QCVN 10:2025/BCA — thay thế hoàn toàn bảng Excel thủ công.</p>
+    <ul class="benefits">
+      <li>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h10"/></svg></span>
+        <span>Đủ 6 kiểu mạng (cụt A/B, vòng C/D, Grid, tùy chỉnh); tự quét bản vẽ CAD 2D/3D, dựng sơ đồ 3D theo cao độ Z thật.</span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+        <span>Giải song song TCVN &amp; Newton, vẽ đường đặc tính bơm và kiểm tra đủ điều kiện trạm bơm theo QCVN 02:2020/BCA.</span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></span>
+        <span>1 click chèn mặt bằng, trục đo 3D, bảng tính vào AutoCAD hoặc xuất PDF A3/A4 kèm diễn giải thế số 3 ngôn ngữ.</span>
+      </li>
+      <li>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+        <span>Thanh toán xong tự động nhận bộ cài qua email và cổng tự cấp Key kích hoạt bản quyền 24/7 (1 đơn = 1 máy tính).</span>
+      </li>
+    </ul>
+    <div class="fee">
+      <div>Trọn bộ bản quyền v1.4.2</div>
+      <div>
+        <strong id="priceText">500.000đ</strong>
+        <span class="fee-note">Bao gồm bộ cài AutoCAD 2021–2027, HDSD &amp; tự cập nhật</span>
+      </div>
+    </div>
+    <footer class="author">
+      <strong>Ks. Nguyễn Văn Thành</strong>
+      <div class="author-role">Chủ trì thiết kế &amp; tư vấn PCCC</div>
+      <ul class="author-org">
+        <li>Công ty Cổ phần Đầu tư Xây dựng Vĩnh Thuận</li>
+        <li>Công ty TNHH TMXD Việt Gia</li>
+      </ul>
+      <div class="author-links">
+        <a id="linkedinLink" class="author-li" href="https://www.linkedin.com/in/nguyenvanthanh-pccc/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>Xem năng lực &amp; quá trình công tác (LinkedIn)</span>
+        </a>
+        <a class="author-tel" href="tel:0902933469">Hỗ trợ / Zalo: 0902933469</a>
+      </div>
+    </footer>
+  </section>
+
+  <section class="panel" id="dangky" aria-label="Đăng ký và thanh toán">
+    <form id="form" novalidate>
+      <h2>Đăng ký nhận bộ cài &amp; Key</h2>
+      <p class="sub" id="formIntro">Điền thông tin để nhận mã thanh toán. Ưu tiên dùng Gmail để tự động cấp quyền tải bộ cài.</p>
+      <label for="name">Họ và tên <span class="required" aria-hidden="true">*</span></label>
+      <input id="name" autocomplete="name" placeholder="Nguyễn Văn A" maxlength="100" required>
+      <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+      <input id="email" type="email" autocomplete="email" placeholder="ban@gmail.com" maxlength="120" aria-describedby="emailHint" required>
+      <p class="hint" id="emailHint">Link tải bộ cài và cổng lấy Key kích hoạt sẽ gửi vào email này.</p>
+      <label for="phone">Số điện thoại / Zalo <span class="required" aria-hidden="true">*</span></label>
+      <input id="phone" type="tel" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="20" required>
+      <div class="err" id="err" role="alert" aria-live="polite"></div>
+      <button class="btn" id="submitBtn" type="submit">Tiếp tục thanh toán</button>
+      <p class="note" id="paymentNote">Thanh toán bằng chuyển khoản QR. Sau khi tiền vào, hệ thống tự động gửi link tải và link lấy Key qua email.</p>
+      <p class="note privacy">Mỗi đơn hàng được cấp Key bản quyền vĩnh viễn theo phần cứng cho 1 máy tính.</p>
+    </form>
+
+    <div id="pendingSetup" style="display:none" role="status">
+      <h2>Đã nhận thông tin đăng ký</h2>
+      <p class="sub">Cảm ơn bạn đã quan tâm Add-in Hydraulic Calculation. Cổng thanh toán trực tuyến đang được hoàn tất kiểm thử.</p>
+      <p>Liên hệ Zalo <b>0902933469</b> để được hướng dẫn thanh toán, nhận bộ cài và kích hoạt ngay.</p>
+      <a class="btn" href="https://zalo.me/0902933469" target="_blank" rel="noopener">Liên hệ qua Zalo</a>
+    </div>
+
+    <!-- BƯỚC 2: THANH TOÁN -->
+    <div class="pay" id="pay">
+      <h3 style="margin:0 0 12px">Bước 2 · Quét mã để chuyển khoản</h3>
+      <img class="qr" id="qr" alt="Mã QR chuyển khoản">
+      <div class="row"><span>Ngân hàng</span><b id="bName"></b></div>
+      <div class="row"><span>Số tài khoản</span><b><span id="bAcc"></span><button class="copy" data-copy="bAcc">Chép</button></b></div>
+      <div class="row"><span>Chủ tài khoản</span><b id="bOwner"></b></div>
+      <div class="row"><span>Số tiền</span><b><span id="bAmt"></span><button class="copy" data-copy="bAmtRaw">Chép</button></b></div>
+      <div class="row"><span>Nội dung CK</span><b><span class="code" id="bCode"></span><button class="copy" data-copy="bCode">Chép</button></b></div>
+      <span id="bAmtRaw" hidden></span>
+      <div class="wait" id="waitBox"><div class="spin"></div><div>Đang chờ xác nhận thanh toán… Giữ nguyên nội dung <b>đúng mã</b> ở trên.</div></div>
+      <div id="pausedBox" style="display:none;margin-top:14px">
+        <p class="hint" style="margin:0 0 10px">Trang đã tạm dừng tự kiểm tra. Nếu bạn đã chuyển khoản, bấm nút dưới. Email bộ cài vẫn tự gửi ngay khi giao dịch được xác nhận.</p>
+        <button class="btn" id="recheckBtn" type="button" style="width:100%">Tôi đã chuyển khoản – kiểm tra lại</button>
+        <p class="hint" id="recheckMsg" style="margin:8px 0 0" role="status" aria-live="polite"></p>
+      </div>
+      <div id="expiredBox" style="display:none;margin-top:14px" role="alert">
+        <p style="margin:0 0 10px;color:#b91c1c;font-weight:650">Mã thanh toán này đã hết hạn (quá 48 giờ). Vui lòng đăng ký lại để nhận mã mới. Nếu đã lỡ chuyển khoản vào mã cũ, bộ cài vẫn gửi qua email hoặc liên hệ Zalo 0902933469.</p>
+        <button class="btn" id="restartBtn" type="button" style="width:100%">Đăng ký lại</button>
+      </div>
+      <button class="btn" id="demoPaid" style="display:none;width:100%;margin-top:12px;background:#334155">Giả lập: đã chuyển khoản</button>
+    </div>
+
+    <!-- BƯỚC 3: XONG -->
+    <div class="done" id="done">
+      <div class="tick">✓</div>
+      <h3 style="margin:0 0 8px;font-size:24px">Thanh toán thành công!</h3>
+      <p style="margin:0 0 14px;color:var(--muted)">Bộ cài và link lấy Key kích hoạt đã được gửi tới <b id="dEmail"></b> (kiểm tra cả mục Quảng cáo/Spam nếu chưa thấy).</p>
+      <div class="done-actions">
+        <a class="btn btn-dark" id="dLink" target="_blank" rel="noopener">1. Tải bộ cài &amp; Hướng dẫn sử dụng</a>
+        <a class="btn" id="dKeyLink" target="_blank" rel="noopener">2. Lấy Key kích hoạt theo Mã máy</a>
+      </div>
+      <div class="done-note">
+        <b>Cách kích hoạt:</b> Tải <b>Sprinkler-Setup.exe</b> về cài → mở AutoCAD gõ <b>SPRINKLER</b> → bấm sao chép <b>Mã máy (24 ký tự)</b> rồi dán vào mục <b>Lấy Key kích hoạt</b> để nhận Key ngay.
+      </div>
+    </div>
+
+    <div id="demoBox" class="demo" style="display:none">Bản xem thử cục bộ: mã thanh toán và trạng thái được giả lập. Hãy điền <code>SCRIPT_URL</code> sau khi triển khai Apps Script.</div>
+  </section>
+</main>
+<script>
+/* ================= CẤU HÌNH – SỬA Ở ĐÂY ================= */
+const CONFIG = {
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyEA3DoUukBf8nF7oLJMoAY4MHcfg3AHDgTCrfE1RA3MovhXsDi63OtH-uH986NZ8KA/exec", // URL Web App của Apps Script
+  PRICE: 500000,               // SỬA GIÁ BÁN THỰC TẾ — phải trùng CFG.PRICE trong Code.gs
+  BANK_ID: "VPB",              // mã ngân hàng theo VietQR: VCB, MB, TCB, ACB, BIDV, ICB, VPB, TPB…
+  BANK_NAME: "VPBank",
+  ACCOUNT_NO: "AGBSP78IAUH",
+  ACCOUNT_NAME: "NGUYEN VAN THANH",
+  PAYMENTS_ENABLED: false,     // bật true sau khi đã kết nối SePay và kiểm thử giao dịch thật thành công
+  LINKEDIN_URL: "https://www.linkedin.com/in/nguyenvanthanh-pccc/", // link hồ sơ LinkedIn cá nhân
+  POLL_MS: 5000
+};
+/* ======================================================== */
+
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("vi-VN") + "đ";
+const HOSTED = typeof google !== "undefined" && google.script && google.script.run;
+const DEMO = !CONFIG.SCRIPT_URL && !HOSTED;
+
+function callHosted(method, payload) {
+  return new Promise((resolve, reject) => {
+    const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+    if (method === "registerOrder") runner.registerOrder(payload);
+    else runner.getOrderStatus(payload);
+  });
+}
+$("priceText").textContent = fmt(CONFIG.PRICE);
+if (CONFIG.LINKEDIN_URL && $("linkedinLink")) $("linkedinLink").href = CONFIG.LINKEDIN_URL;
+if (DEMO) $("demoBox").style.display = "block";
+const submitLabel = CONFIG.PAYMENTS_ENABLED || DEMO ? "Tiếp tục thanh toán" : "Đăng ký nhận tư vấn";
+const emailHintDefault = $("emailHint").textContent;
+$("email").addEventListener("input", () => {
+  const v = $("email").value.trim().toLowerCase();
+  const notGmail = /@[^@\s]+\.[^@\s]+$/.test(v) && !/@(gmail|googlemail)\.com$/.test(v);
+  $("emailHint").textContent = notGmail
+    ? "Bộ cài lưu trên Google Drive. Nên dùng Gmail để được tự động cấp quyền tải."
+    : emailHintDefault;
+  $("emailHint").style.color = notGmail ? "#b45309" : "";
+});
+$("submitBtn").textContent = submitLabel;
+if (!DEMO && !CONFIG.PAYMENTS_ENABLED) {
+  $("formIntro").textContent = "Để lại thông tin để được hướng dẫn đăng ký và kích hoạt bản quyền. Ưu tiên dùng Gmail.";
+  $("paymentNote").textContent = "Thanh toán trực tuyến đang được hoàn tất kiểm thử. Bạn có thể liên hệ Zalo 0902933469 để nhận bộ cài ngay.";
+}
+
+let current = null, timer = null;
+
+$("form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const name = $("name").value.trim(), email = $("email").value.trim().toLowerCase(), phone = $("phone").value.trim();
+  if (name.length < 2) return showErr("Vui lòng nhập họ tên.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("Email chưa đúng định dạng.");
+  if (phone.replace(/\D/g, "").length < 9) return showErr("Số điện thoại chưa đúng.");
+  showErr("");
+  const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Đang tạo đơn…";
+  try {
+    let res;
+    if (DEMO) {
+      await new Promise(r => setTimeout(r, 450));
+      res = { ok: true, code: "SPK" + Math.random().toString(36).slice(2, 8).toUpperCase(), amount: CONFIG.PRICE };
+    } else if (HOSTED) {
+      res = await callHosted("registerOrder", { name, email, phone });
+    } else {
+      const r = await fetch(CONFIG.SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "register", name, email, phone })
+      });
+      res = await r.json();
+    }
+    if (!res.ok) throw new Error(res.error || "Không tạo được đơn");
+    current = { ...res, email };
+    try { localStorage.setItem("hyd_addin_order", JSON.stringify(current)); } catch (e) {}
+    if (res.status === "DA_THANH_TOAN") return showDone(res.link, res.keyUrl);
+    showPay();
+  } catch (e) {
+    showErr("Lỗi: " + e.message + ". Vui lòng thử lại hoặc liên hệ Zalo 0902933469.");
+  } finally { btn.disabled = false; btn.textContent = submitLabel; }
+});
+
+function showErr(t) { $("err").textContent = t; }
+
+function showPay() {
+  if (!DEMO && !CONFIG.PAYMENTS_ENABLED) {
+    $("form").style.display = "none";
+    $("pendingSetup").style.display = "block";
+    return;
+  }
+  const c = current;
+  $("form").style.display = "none"; $("pay").style.display = "block";
+  $("bName").textContent = CONFIG.BANK_NAME; $("bAcc").textContent = CONFIG.ACCOUNT_NO;
+  $("bOwner").textContent = CONFIG.ACCOUNT_NAME; $("bAmt").textContent = fmt(c.amount);
+  $("bAmtRaw").textContent = c.amount; $("bCode").textContent = c.code;
+  $("qr").src = "https://img.vietqr.io/image/" + CONFIG.BANK_ID + "-" + CONFIG.ACCOUNT_NO +
+                "-compact2.png?amount=" + encodeURIComponent(c.amount) +
+                "&addInfo=" + encodeURIComponent(c.code) +
+                "&accountName=" + encodeURIComponent(CONFIG.ACCOUNT_NAME);
+  if (DEMO) { $("demoPaid").style.display = "block"; return; }
+  startPolling();
+}
+
+const POLL_LIMIT_MS = 30 * 60 * 1000;
+let pollStart = 0;
+function startPolling() {
+  clearInterval(timer);
+  pollStart = Date.now();
+  $("waitBox").style.display = ""; $("pausedBox").style.display = "none";
+  checkStatus();
+  timer = setInterval(() => {
+    if (Date.now() - pollStart > POLL_LIMIT_MS) return pausePolling();
+    checkStatus();
+  }, CONFIG.POLL_MS);
+}
+function pausePolling() {
+  clearInterval(timer); timer = null;
+  $("waitBox").style.display = "none"; $("pausedBox").style.display = "block";
+}
+function showExpired() {
+  clearInterval(timer); timer = null;
+  $("waitBox").style.display = "none"; $("pausedBox").style.display = "none";
+  $("expiredBox").style.display = "block";
+  try { localStorage.removeItem("hyd_addin_order"); } catch (e) {}
+}
+$("recheckBtn").addEventListener("click", async () => {
+  const b = $("recheckBtn"); b.disabled = true; $("recheckMsg").textContent = "Đang kiểm tra…";
+  const s = await checkStatus();
+  b.disabled = false;
+  if (s && s.ok && s.status === "CHO_THANH_TOAN") {
+    $("recheckMsg").textContent = "Chưa thấy thanh toán. Trang sẽ tự kiểm tra thêm 5 phút; ngân hàng đôi khi chậm vài phút.";
+    startPolling(); pollStart = Date.now() - POLL_LIMIT_MS + 5 * 60 * 1000;
+  } else if (!s) {
+    $("recheckMsg").textContent = "Mạng chập chờn, vui lòng thử lại.";
+  }
+});
+$("restartBtn").addEventListener("click", () => {
+  current = null;
+  $("expiredBox").style.display = "none"; $("pay").style.display = "none"; $("form").style.display = "";
+});
+
+async function checkStatus() {
+  try {
+    let s;
+    if (HOSTED) {
+      s = await callHosted("getOrderStatus", current.code);
+    } else {
+      const r = await fetch(CONFIG.SCRIPT_URL + "?action=status&code=" + encodeURIComponent(current.code));
+      s = await r.json();
+    }
+    if (s.ok && s.status === "DA_THANH_TOAN") { clearInterval(timer); showDone(s.link, s.keyUrl); }
+    else if (s.ok && s.status === "HET_HAN") showExpired();
+    return s;
+  } catch (e) { return null; }
+}
+
+function showDone(link, keyUrl) {
+  $("pendingSetup").style.display = "none";
+  $("form").style.display = "none"; $("pay").style.display = "none"; $("done").style.display = "block";
+  $("dEmail").textContent = current.email;
+  if (link) $("dLink").href = link; else $("dLink").style.display = "none";
+  const resolvedKeyUrl = keyUrl || (CONFIG.SCRIPT_URL ? CONFIG.SCRIPT_URL + "?page=key&code=" + encodeURIComponent(current.code) : "");
+  if (resolvedKeyUrl) $("dKeyLink").href = resolvedKeyUrl; else $("dKeyLink").style.display = "none";
+  try { localStorage.removeItem("hyd_addin_order"); } catch (e) {}
+}
+
+$("demoPaid").addEventListener("click", () => showDone("#", "key.html?code=" + encodeURIComponent(current.code)));
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+  const t = $(b.dataset.copy).textContent;
+  navigator.clipboard?.writeText(t).then(() => { b.textContent = "Đã chép"; setTimeout(() => b.textContent = "Chép", 1500); });
+}));
+
+try {
+  const saved = JSON.parse(localStorage.getItem("hyd_addin_order") || "null");
+  if (saved && saved.code) { current = saved; showPay(); }
+} catch (e) {}
+</script>
+</body>
+</html>
